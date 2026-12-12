@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BloodLink — Community Blood Donor Registry</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <i class="fas fa-tint"></i> BloodLink
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#compatibility">Blood Chart</a></li>
+      <li><a href="#" onclick="goTo('auth.html','Signing you in...')">Sign In</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme" onclick="toggleTheme()">
+        <i class="fas fa-moon" id="themeIcon"></i>
+      </button>
+      <a href="#" class="nav-cta" onclick="goTo('auth.html','Getting started...')">Get Started</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+  </nav>
+
+  <!-- NOTIFICATION PANEL removed from landing page -->
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="hero-badge"><i class="fas fa-heart-pulse"></i> Save Lives Today</span>
+      <h1>Every Drop <span class="highlight">Counts.</span><br/>Be Someone's Hero.</h1>
+      <p>Connect blood donors with those in need — fast, safe, and community-driven. One donation can save up to 3 lives.</p>
+      <div class="hero-buttons">
+        <a href="#" class="btn-primary" onclick="goTo('auth.html','Setting up your donor account...')">
+          <i class="fas fa-user-plus"></i> Register as Donor
+        </a>
+        <a href="#" class="btn-secondary" onclick="goTo('auth.html','Opening emergency request form...')">
+          <i class="fas fa-ambulance"></i> Post Emergency Request
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="1240">0</span><span>Donors</span></div>
+        <div class="stat"><span class="stat-num" data-target="380">0</span><span>Lives Saved</span></div>
+        <div class="stat"><span class="stat-num" data-target="95">0</span><span>Requests Fulfilled</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <img src="female-doctor-s-hands-with-blood-pack-for-transfusion-and-text-blood-donation-on-red-background-blood-donation-concept-photo.jpg" alt="Blood donation" class="hero-img"/>
+        <div class="hero-img-badge">
+          <i class="fas fa-heart"></i>
+          <span>Saving lives<br/>every day</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Three simple steps to connect donors and recipients</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-icon"><i class="fas fa-user-plus"></i></div>
+        <div class="step-num">01</div>
+        <h3>Register</h3>
+        <p>Sign up as a donor with your blood group, location, and availability. Takes under 2 minutes.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon"><i class="fas fa-magnifying-glass"></i></div>
+        <div class="step-num">02</div>
+        <h3>Match</h3>
+        <p>Our system finds compatible donors near the request location using real blood compatibility rules.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon"><i class="fas fa-handshake"></i></div>
+        <div class="step-num">03</div>
+        <h3>Connect</h3>
+        <p>Donors get notified and can accept. Contact details are shared only after acceptance — privacy first.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO STRIP -->
+  <div class="photo-strip">
+    <div class="photo-strip-item">
+      <img src="nurse-help-patient-to-stop-bleeding-while-donating-blood.jpg" alt="Nurse helping donor"/>
+      <div class="photo-strip-overlay"><span>Safe Donation Process</span></div>
+    </div>
+    <div class="photo-strip-item">
+      <img src="bags-of-donated-blood-hanging-in-processing-facility-of-blood-bank.jpg" alt="Blood bank"/>
+      <div class="photo-strip-overlay"><span>Verified Blood Banks</span></div>
+    </div>
+    <div class="photo-strip-item">
+      <img src="Blood request.png" alt="Blood request"/>
+      <div class="photo-strip-overlay"><span>Emergency Requests</span></div>
+    </div>
+    <div class="photo-strip-item">
+      <img src="world-blood-donor-day-red-drop-blood-shape-with-blood-bag-connect-lines-link-to-heart-and.jpg" alt="World blood donor day"/>
+      <div class="photo-strip-overlay"><span>World Blood Donor Day</span></div>
+    </div>
+  </div>
+
+  <!-- IMPACT SECTION -->
+  <section class="impact-section">
+    <div class="impact-left">
+      <img src="bags-of-donated-blood-hanging-in-processing-facility-of-blood-bank.jpg" alt="Blood bags in facility" class="impact-img"/>
+    </div>
+    <div class="impact-right">
+      <span class="hero-badge"><i class="fas fa-chart-line"></i> Our Impact</span>
+      <h2>Every Donation<br/><span class="highlight">Matters</span></h2>
+      <p>BloodLink connects communities in real time. When someone posts an emergency, eligible donors nearby are alerted instantly — no delays, no middlemen.</p>
+      <div class="impact-stats">
+        <div class="impact-stat">
+          <span class="impact-num">3</span>
+          <span>Lives saved per donation</span>
+        </div>
+        <div class="impact-stat">
+          <span class="impact-num">90</span>
+          <span>Day safe cooldown enforced</span>
+        </div>
+        <div class="impact-stat">
+          <span class="impact-num">8</span>
+          <span>Blood groups supported</span>
+        </div>
+      </div>
+      <a href="#" class="btn-primary" style="display:inline-flex;margin-top:1rem" onclick="goTo('auth.html','Join BloodLink...')">
+        <i class="fas fa-heart"></i> Join BloodLink
+      </a>
+    </div>
+  </section>
+
+
+
+  <!-- BLOOD COMPATIBILITY CHART -->
+  <section class="compatibility-section" id="compatibility">
+    <h2 class="section-title">Blood Compatibility Chart</h2>
+    <p class="section-sub">Who can donate to whom — based on real medical compatibility rules</p>
+
+    <div class="compat-cards-row">
+      <div class="compat-highlight-card universal-donor">
+        <div class="compat-card-icon"><i class="fas fa-tint"></i></div>
+        <div class="compat-card-label">Universal Donor</div>
+        <div class="compat-card-group">O−</div>
+        <div class="compat-card-desc">Can donate red blood cells to all 8 blood groups</div>
+      </div>
+      <div class="compat-highlight-card universal-recipient">
+        <div class="compat-card-icon"><i class="fas fa-heart-pulse"></i></div>
+        <div class="compat-card-label">Universal Recipient</div>
+        <div class="compat-card-group">AB+</div>
+        <div class="compat-card-desc">Can receive red blood cells from all 8 blood groups</div>
+      </div>
+    </div>
+
+    <div class="chart-wrapper">
+      <table class="compat-table">
+        <thead>
+          <tr>
+            <th class="compat-corner">Donor ↓&nbsp;&nbsp;Recipient →</th>
+            <th>A+</th><th>A−</th><th>B+</th><th>B−</th>
+            <th>O+</th><th>O−</th><th>AB+</th><th>AB−</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="compat-donor-label"><span class="blood-badge bd-apos">A+</span></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+          </tr>
+          <tr>
+            <td class="compat-donor-label"><span class="blood-badge bd-aneg">A−</span></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+          </tr>
+          <tr>
+            <td class="compat-donor-label"><span class="blood-badge bd-bpos">B+</span></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+          </tr>
+          <tr>
+            <td class="compat-donor-label"><span class="blood-badge bd-bneg">B−</span></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+          </tr>
+          <tr>
+            <td class="compat-donor-label"><span class="blood-badge bd-opos">O+</span></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+          </tr>
+          <tr class="compat-row-highlight">
+            <td class="compat-donor-label"><span class="blood-badge bd-oneg">O−</span> <span class="compat-tag">Universal</span></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+          </tr>
+          <tr>
+            <td class="compat-donor-label"><span class="blood-badge bd-abpos">AB+</span></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+          </tr>
+          <tr>
+            <td class="compat-donor-label"><span class="blood-badge bd-abneg">AB−</span></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-no"><i class="fas fa-xmark"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+            <td class="compat-yes"><i class="fas fa-check"></i></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-legend">
+      <span class="legend-item"><i class="fas fa-check compat-yes-icon"></i> Compatible</span>
+      <span class="legend-item"><i class="fas fa-xmark compat-no-icon"></i> Incompatible</span>
+      <span class="legend-item"><span class="blood-badge bd-oneg" style="font-size:0.75rem;padding:0.15rem 0.5rem">O−</span> Universal Donor</span>
+      <span class="legend-item"><span class="blood-badge bd-abpos" style="font-size:0.75rem;padding:0.15rem 0.5rem">AB+</span> Universal Recipient</span>
+    </div>
+  </section>
+
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <i class="fas fa-tint"></i> BloodLink
+        <p>Connecting donors and recipients across communities. Every drop saves a life.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#register">Register as Donor</a>
+        <a href="#emergency">Post Emergency</a>
+        <a href="#donors">Find Donors</a>
+        <a href="#eligibility">Check Eligibility</a>
+      </div>
+      <div class="footer-info">
+        <h4>Emergency Contacts</h4>
+        <p><i class="fas fa-phone"></i> National Blood Helpline: 104</p>
+        <p><i class="fas fa-hospital"></i> Red Cross: 1800-180-1234</p>
+        <p><i class="fas fa-ambulance"></i> Emergency: 112</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 BloodLink Community Registry &nbsp;|&nbsp; Built with <i class="fas fa-heart" style="color:#e53e3e"></i> for the community</p>
+    </div>
+  </footer>
+
+  <!-- LOADING SCREEN -->
+  <div class="loader-overlay" id="loaderOverlay">
+    <div class="loader-box">
+      <div class="loader-drop">
+        <div class="loader-drop-inner"><i class="fas fa-tint"></i></div>
+        <div class="loader-ripple r1"></div>
+        <div class="loader-ripple r2"></div>
+        <div class="loader-ripple r3"></div>
+      </div>
+      <div class="loader-brand">BloodLink</div>
+      <div class="loader-msg" id="loaderMsg">Taking you there...</div>
+      <div class="loader-bar"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="india_places.js"></script>
+  <script>
+    seedDemo();
+
+    // ── Theme toggle ──────────────────────────────────────
+    const savedTheme = localStorage.getItem('bl_theme') || 'dark';
+    applyTheme(savedTheme);
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('bl_theme', theme);
+      const icon = document.getElementById('themeIcon');
+      if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    }
+
+    // ── Loader ────────────────────────────────────────────
+    function goTo(url, msg) {
+      const overlay = document.getElementById('loaderOverlay');
+      const msgEl   = document.getElementById('loaderMsg');
+      const barFill = document.getElementById('loaderBarFill');
+      msgEl.textContent = msg || 'Taking you there...';
+      overlay.classList.add('active');
+      barFill.style.width = '0%';
+      let w = 0;
+      const iv = setInterval(() => {
+        w = Math.min(w + Math.random() * 18, 90);
+        barFill.style.width = w + '%';
+      }, 120);
+      setTimeout(() => {
+        clearInterval(iv);
+        barFill.style.width = '100%';
+        setTimeout(() => window.location.href = url, 300);
+      }, 1400);
+    }
+  </script>
+</body>
+</html>

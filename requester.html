@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>BloodLink — Requester Dashboard</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body class="dashboard-page">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><i class="fas fa-tint"></i> BloodLink</div>
+    <nav class="sidebar-nav">
+      <a href="#" class="sidebar-link active" onclick="showTab('post')"><i class="fas fa-plus-circle"></i> Post Request</a>
+      <a href="#" class="sidebar-link"        onclick="showTab('myrequests')"><i class="fas fa-list"></i> My Requests</a>
+      <a href="#" class="sidebar-link"        onclick="showTab('notifs')"><i class="fas fa-inbox"></i> Notifications <span class="sidebar-badge" id="notifSidebarBadge"></span></a>
+    </nav>
+    <button class="sidebar-logout" onclick="Auth.logout()"><i class="fas fa-right-from-bracket"></i> Sign Out</button>
+  </aside>
+
+  <div class="dashboard-main">
+    <header class="dash-topbar">
+      <button class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+      <div class="dash-topbar-right">
+        <button class="notif-bell" onclick="toggleNotifPanel()">
+          <i class="fas fa-bell"></i>
+          <span class="notif-badge hidden" id="notifBadge">0</span>
+        </button>
+        <div class="dash-user" id="dashUser"></div>
+      </div>
+    </header>
+
+    <!-- POST REQUEST TAB -->
+    <section class="dash-tab active" id="tab-post">
+      <h2 class="dash-title">Post a Blood Request</h2>
+      <div class="form-container" style="max-width:680px;margin:0">
+        <form onsubmit="postRequest(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label><i class="fas fa-tint"></i> Blood Group Needed</label>
+              <select id="reqBlood" required>
+                <option value="">Select</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-flask"></i> Units Needed</label>
+              <input type="number" id="reqUnits" placeholder="e.g. 2" min="1" max="10" required/>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-hospital"></i> Hospital Name</label>
+              <input type="text" id="reqHospital" placeholder="Hospital name" required/>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-location-dot"></i> Location / Area</label>
+              <input type="text" id="reqLocation" placeholder="Type or pick a city" required/>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-phone"></i> Contact Number</label>
+              <input type="tel" id="reqContact" placeholder="+91 XXXXX XXXXX" required/>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-triangle-exclamation"></i> Urgency</label>
+              <select id="reqUrgency" required>
+                <option value="">Select urgency</option>
+                <option value="critical">🔴 Critical — Within 2 hours</option>
+                <option value="urgent">🟠 Urgent — Within 12 hours</option>
+                <option value="normal">🟡 Normal — Within 24 hours</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label><i class="fas fa-comment"></i> Notes</label>
+              <textarea id="reqNotes" rows="3" placeholder="Patient condition, special requirements..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit emergency-btn">
+            <i class="fas fa-bell"></i> Post Request & Alert Donors
+          </button>
+        </form>
+        <div id="postMsg" class="form-message hidden" style="margin-top:1rem"></div>
+      </div>
+    </section>
+
+    <!-- MY REQUESTS TAB -->
+    <section class="dash-tab hidden" id="tab-myrequests">
+      <h2 class="dash-title">My Requests</h2>
+      <div id="myRequestsList" class="dash-grid"></div>
+      <div class="empty-state hidden" id="noMyReqs">
+        <i class="fas fa-clipboard-list"></i>
+        <p>No requests posted yet.</p>
+        <span>Post your first blood request above.</span>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS TAB -->
+    <section class="dash-tab hidden" id="tab-notifs">
+      <h2 class="dash-title">Notification Inbox</h2>
+      <div id="inboxList" class="notif-inbox"></div>
+    </section>
+  </div>
+
+  <div class="notif-overlay hidden" id="notifOverlay" onclick="toggleNotifPanel()"></div>
+  <div class="notif-panel hidden" id="notifPanel">
+    <div class="notif-panel-header">
+      <h3><i class="fas fa-bell"></i> Notifications</h3>
+      <div class="notif-header-actions">
+        <button class="notif-clear-btn" onclick="clearMyNotifs()">Clear all</button>
+        <button class="notif-close-btn" onclick="toggleNotifPanel()"><i class="fas fa-xmark"></i></button>
+      </div>
+    </div>
+    <div class="notif-list" id="notifList"></div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="app.js"></script>
+  <script src="india_places.js"></script>
+  <script>
+    const me = Auth.require('requester');
+
+    function init(){
+      document.getElementById('dashUser').innerHTML=`<span>${me.name}</span><span class="role-tag requester-tag">Requester</span>`;
+      renderMyRequests();
+      updateBadge();
+      updateSidebarBadge();
+    }
+
+    function postRequest(e){
+      e.preventDefault();
+      const blood    = document.getElementById('reqBlood').value;
+      const hospital = document.getElementById('reqHospital').value.trim();
+      const location = document.getElementById('reqLocation').value.trim();
+
+      // Duplicate check: same blood + hospital + open
+      const dup = DB.find('requests',r=>r.userId===me.id&&r.blood===blood&&r.hospital===hospital&&r.status==='open');
+      if(dup){ showMsg('postMsg','error','❌ An open request for this blood group at this hospital already exists.'); return; }
+
+      const req = {
+        userId:   me.id,
+        blood,
+        units:    parseInt(document.getElementById('reqUnits').value),
+        hospital,
+        location,
+        urgency:  document.getElementById('reqUrgency').value,
+        contact:  document.getElementById('reqContact').value.trim(),
+        notes:    document.getElementById('reqNotes').value.trim(),
+        status:   'open',
+        createdAt:new Date().toISOString(),
+      };
+      const newId = DB.insert('requests', req);
+      req.id = newId;
+
+      e.target.reset();
+      const matched = notifyDonorsForRequest(req);
+      showMsg('postMsg','success', matched
+        ? `✅ Request posted! ${matched} eligible donor(s) have been alerted.`
+        : `✅ Request posted. No nearby donors right now — we widened the search.`);
+      renderMyRequests();
+      updateSidebarBadge();
+    }
+
+    function renderMyRequests(){
+      const list = document.getElementById('myRequestsList');
+      list.innerHTML='';
+      const reqs = DB.where('requests',r=>r.userId===me.id).slice().reverse();
+      if(!reqs.length){ document.getElementById('noMyReqs').classList.remove('hidden'); return; }
+      document.getElementById('noMyReqs').classList.add('hidden');
+
+      reqs.forEach(req=>{
+        const responses = DB.where('responses',r=>r.requestId===req.id);
+        const accepted  = responses.filter(r=>r.response==='accepted');
+        const urgLabel  = req.urgency==='critical'?'🔴 Critical':req.urgency==='urgent'?'🟠 Urgent':'🟡 Normal';
+        const statusColor = {open:'#48bb78',fulfilled:'#63b3ed',expired:'#888',cancelled:'#e53e3e'}[req.status]||'#888';
+
+        const donorRows = accepted.map(r=>{
+          const donor = DB.find('donors',d=>d.id===r.donorId);
+          const user  = donor ? DB.find('users',u=>u.id===donor.userId) : null;
+          if(!user) return '';
+          return `<div class="donor-response-row">
+            <span class="resp-status resp-accepted"><i class="fas fa-check"></i> ${user.name} (${donor.blood})</span>
+            <span class="donor-phone"><i class="fas fa-phone"></i> ${user.phone}</span>
+          </div>`;
+        }).join('');
+
+        const card=document.createElement('div');
+        card.className=`dash-card request-match-card ${req.urgency}`;
+        card.innerHTML=`
+          <div class="req-top">
+            <div class="req-blood">${req.blood}</div>
+            <span class="urgency-badge urgency-${req.urgency}">${urgLabel}</span>
+          </div>
+          <div class="req-hospital"><i class="fas fa-hospital"></i> ${req.hospital}</div>
+          <div class="req-location"><i class="fas fa-location-dot"></i> ${req.location}</div>
+          <div class="req-units"><i class="fas fa-flask"></i> ${req.units} unit(s) · <span style="color:${statusColor};font-weight:700">${req.status.toUpperCase()}</span></div>
+          <div class="req-units" style="margin-top:0.3rem"><i class="fas fa-users"></i> ${responses.length} response(s), ${accepted.length} accepted</div>
+          ${donorRows ? `<div class="donor-responses-list" style="margin-top:0.8rem">${donorRows}</div>` : ''}
+          ${req.status==='open'?`
+          <div style="display:flex;gap:0.5rem;margin-top:0.8rem">
+            <button class="btn-accept" style="flex:1" onclick="changeStatus(${req.id},'fulfilled')"><i class="fas fa-check"></i> Mark Fulfilled</button>
+            <button class="btn-decline" style="flex:1" onclick="changeStatus(${req.id},'cancelled')"><i class="fas fa-xmark"></i> Cancel</button>
+          </div>`:''}`;
+        list.appendChild(card);
+      });
+    }
+
+    function changeStatus(reqId, status){
+      const req = DB.find('requests',r=>r.id===reqId);
+      DB.update('requests',reqId,{status});
+      if(req){
+        const type = status==='fulfilled'?'fulfilled':'closed';
+        const title= status==='fulfilled'?'💙 Request Fulfilled':'🔒 Request Closed';
+        const body = status==='fulfilled'
+          ? `Your ${req.blood} request at ${req.hospital} has been fulfilled. Thank you!`
+          : `Your ${req.blood} request at ${req.hospital} has been cancelled.`;
+        Notif.send(me.id, type, title, body, {requestId:reqId});
+        // Notify donors who accepted
+        DB.where('responses',r=>r.requestId===reqId&&r.response==='accepted').forEach(r=>{
+          const donor=DB.find('donors',d=>d.id===r.donorId);
+          if(donor) Notif.send(donor.userId, type, title, body, {requestId:reqId});
+        });
+      }
+      renderMyRequests();
+    }
+
+    function renderInbox(){
+      const list=document.getElementById('inboxList');
+      const notifs=Notif.forUser(me.id);
+      if(!notifs.length){ list.innerHTML=`<div class="empty-state"><i class="fas fa-inbox"></i><p>Your inbox is empty.</p></div>`; return; }
+      const iconMap={request_alert:'fa-tint',donor_available:'fa-user-check',donor_accepted:'fa-handshake',donor_declined:'fa-xmark',fulfilled:'fa-circle-check',closed:'fa-lock'};
+      list.innerHTML='';
+      notifs.forEach(n=>{
+        const card=document.createElement('div');
+        card.className=`notif-card ${n.read?'read':'unread'}`;
+        card.innerHTML=`
+          <div class="notif-card-top">
+            <div class="notif-type-icon ${n.type}"><i class="fas ${iconMap[n.type]||'fa-bell'}"></i></div>
+            <div style="flex:1"><div class="notif-title">${n.title}</div></div>
+          </div>
+          <div class="notif-body">${n.body}</div>
+          <div class="notif-meta">
+            <span class="notif-time">${timeAgo(n.createdAt)}</span>
+            ${!n.read?`<button class="notif-read-btn" onclick="Notif.markRead(${n.id});renderInbox();updateBadge()">Mark read</button>`:'<span style="font-size:0.75rem;color:#555">Read</span>'}
+          </div>`;
+        list.appendChild(card);
+      });
+    }
+
+    function clearMyNotifs(){ Notif.clearAll(me.id); renderNotifPanel(); renderInbox(); }
+
+    function updateSidebarBadge(){
+      const nb=document.getElementById('notifSidebarBadge');
+      const uc=Notif.unreadCount(me.id);
+      if(nb){ nb.textContent=uc||''; nb.style.display=uc?'inline':'none'; }
+    }
+
+    function showTab(name){
+      document.querySelectorAll('.dash-tab').forEach(t=>t.classList.add('hidden'));
+      document.querySelectorAll('.sidebar-link').forEach(l=>l.classList.remove('active'));
+      document.getElementById('tab-'+name).classList.remove('hidden');
+      event.currentTarget.classList.add('active');
+      if(name==='myrequests') renderMyRequests();
+      if(name==='notifs'){ renderInbox(); Notif.forUser(me.id).forEach(n=>{ if(!n.read) Notif.markRead(n.id); }); updateBadge(); updateSidebarBadge(); }
+    }
+
+    function showMsg(id,type,text){
+      const el=document.getElementById(id);
+      el.className=`form-message ${type}`; el.textContent=text; el.classList.remove('hidden');
+      setTimeout(()=>el.classList.add('hidden'),5000);
+    }
+
+    init();
+  </script>
+</body>
+</html>

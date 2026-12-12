@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>BloodLink — Sign In</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body class="auth-page">
+
+  <!-- LOADING SCREEN -->
+  <div class="loader-overlay" id="loaderOverlay">
+    <div class="loader-box">
+      <div class="loader-drop">
+        <div class="loader-drop-inner"><i class="fas fa-tint"></i></div>
+        <div class="loader-ripple r1"></div>
+        <div class="loader-ripple r2"></div>
+        <div class="loader-ripple r3"></div>
+      </div>
+      <div class="loader-brand">BloodLink</div>
+      <div class="loader-msg" id="loaderMsg">Loading your dashboard...</div>
+      <div class="loader-bar"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
+    </div>
+  </div>
+
+  <div class="auth-wrapper">
+    <a href="./index.html" class="auth-brand">
+      <i class="fas fa-tint"></i> BloodLink
+    </a>
+    <a href="./index.html" class="auth-back">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+    <!-- TAB SWITCHER -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin"  onclick="switchTab('login')">Sign In</button>
+      <button class="auth-tab"        id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form class="auth-form" id="loginForm" onsubmit="doLogin(event)">
+      <h2>Welcome back</h2>
+      <p class="auth-sub">Sign in to your BloodLink account</p>
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" required/>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <input type="password" id="loginPw" placeholder="Your password" required/>
+      </div>
+      <div id="loginMsg" class="form-message hidden"></div>
+      <button type="submit" class="btn-submit">Sign In <i class="fas fa-arrow-right"></i></button>
+      <p class="auth-hint">Demo donor: <b>donor@demo.com / donor123</b><br/>Demo requester: <b>req@demo.com / req123</b></p>
+    </form>
+
+    <!-- SIGNUP FORM -->
+    <form class="auth-form hidden" id="signupForm" onsubmit="doSignup(event)">
+      <h2>Create account</h2>
+      <p class="auth-sub">Join the BloodLink community</p>
+
+      <!-- Role picker -->
+      <div class="role-picker">
+        <div class="role-card active" id="roleCardDonor" onclick="pickRole('donor')">
+          <i class="fas fa-heart"></i>
+          <span>I want to <b>Donate</b></span>
+        </div>
+        <div class="role-card" id="roleCardRequester" onclick="pickRole('requester')">
+          <i class="fas fa-hospital"></i>
+          <span>I need <b>Blood</b></span>
+        </div>
+      </div>
+      <input type="hidden" id="signupRole" value="donor"/>
+
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label><i class="fas fa-user"></i> Full Name / Organisation</label>
+          <input type="text" id="signupName" placeholder="Your name or hospital name" required/>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-envelope"></i> Email</label>
+          <input type="email" id="signupEmail" placeholder="you@example.com" required/>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-phone"></i> Phone</label>
+          <input type="tel" id="signupPhone" placeholder="+91 XXXXX XXXXX" required/>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-lock"></i> Password</label>
+          <input type="password" id="signupPw" placeholder="Min 6 characters" minlength="6" required/>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-location-dot"></i> City</label>
+          <input type="text" id="signupCity" placeholder="Type or pick a city" required/>
+        </div>
+
+        <!-- Donor-only fields -->
+        <div class="form-group donor-field">
+          <label><i class="fas fa-tint"></i> Blood Group</label>
+          <select id="signupBlood">
+            <option value="">Select</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+        <div class="form-group donor-field">
+          <label><i class="fas fa-weight-scale"></i> Weight (kg)</label>
+          <input type="number" id="signupWeight" placeholder="Min 50 kg" min="50"/>
+        </div>
+        <div class="form-group donor-field">
+          <label><i class="fas fa-calendar"></i> Age</label>
+          <input type="number" id="signupAge" placeholder="18–65" min="18" max="65"/>
+        </div>
+        <div class="form-group donor-field">
+          <label><i class="fas fa-map-pin"></i> Area</label>
+          <input type="text" id="signupArea" placeholder="e.g. Koramangala"/>
+        </div>
+        <div class="form-group donor-field full-width">
+          <label><i class="fas fa-calendar-check"></i> Last Donation Date (blank if never)</label>
+          <input type="date" id="signupLastDonation"/>
+        </div>
+        <div class="form-group donor-field full-width availability-toggle">
+          <label><i class="fas fa-toggle-on"></i> Available to Donate?</label>
+          <div class="toggle-wrapper">
+            <input type="checkbox" id="signupAvail" checked/>
+            <label for="signupAvail" class="toggle-label"></label>
+            <span id="signupAvailText">Yes, I'm available</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="signupMsg" class="form-message hidden"></div>
+      <button type="submit" class="btn-submit">Create Account <i class="fas fa-arrow-right"></i></button>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="india_places.js"></script>
+  <script>
+    function goTo(url, msg) {
+      const overlay = document.getElementById('loaderOverlay');
+      const msgEl   = document.getElementById('loaderMsg');
+      const barFill = document.getElementById('loaderBarFill');
+      msgEl.textContent = msg || 'Loading your dashboard...';
+      overlay.classList.add('active');
+      barFill.style.width = '0%';
+      let w = 0;
+      const iv = setInterval(() => {
+        w = Math.min(w + Math.random() * 18, 90);
+        barFill.style.width = w + '%';
+      }, 120);
+      setTimeout(() => {
+        clearInterval(iv);
+        barFill.style.width = '100%';
+        setTimeout(() => window.location.href = url, 300);
+      }, 1400);
+    }
+
+    seedDemo();
+
+    function switchTab(tab){
+      document.getElementById('loginForm').classList.toggle('hidden', tab!=='login');
+      document.getElementById('signupForm').classList.toggle('hidden', tab!=='signup');
+      document.getElementById('tabLogin').classList.toggle('active', tab==='login');
+      document.getElementById('tabSignup').classList.toggle('active', tab==='signup');
+    }
+
+    let selectedRole = 'donor';
+    function pickRole(role){
+      selectedRole = role;
+      document.getElementById('signupRole').value = role;
+      document.getElementById('roleCardDonor').classList.toggle('active', role==='donor');
+      document.getElementById('roleCardRequester').classList.toggle('active', role==='requester');
+      document.querySelectorAll('.donor-field').forEach(el=>el.classList.toggle('hidden', role!=='donor'));
+    }
+
+    document.getElementById('signupAvail').addEventListener('change', function(){
+      document.getElementById('signupAvailText').textContent = this.checked ? "Yes, I'm available" : "No, not available";
+    });
+
+    function doLogin(e){
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pw    = document.getElementById('loginPw').value;
+      const user  = DB.find('users', u=>u.email.toLowerCase()===email && u.passwordHash===hashPw(pw));
+      if(!user){ showMsg('loginMsg','error','❌ Invalid email or password.'); return; }
+      Auth.login(user);
+      const dest = user.role==='requester' ? 'requester.html' : user.role==='admin' ? 'admin.html' : 'donor.html';
+      goTo(dest, `Welcome back, ${user.name.split(' ')[0]}!`);
+    }
+
+    function doSignup(e){
+      e.preventDefault();
+      const role  = document.getElementById('signupRole').value;
+      const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+      if(DB.find('users',u=>u.email.toLowerCase()===email)){ showMsg('signupMsg','error','❌ Email already registered.'); return; }
+
+      if(role==='donor'){
+        const blood  = document.getElementById('signupBlood').value;
+        const weight = parseFloat(document.getElementById('signupWeight').value);
+        const age    = parseInt(document.getElementById('signupAge').value);
+        if(!blood)       { showMsg('signupMsg','error','❌ Select a blood group.'); return; }
+        if(weight<50)    { showMsg('signupMsg','error','❌ Weight must be ≥ 50 kg.'); return; }
+        if(age<18||age>65){ showMsg('signupMsg','error','❌ Age must be 18–65.'); return; }
+      }
+
+      const userId = DB.insert('users',{
+        name:         document.getElementById('signupName').value.trim(),
+        email,
+        passwordHash: hashPw(document.getElementById('signupPw').value),
+        phone:        document.getElementById('signupPhone').value.trim(),
+        role,
+        city:         document.getElementById('signupCity').value.trim(),
+        createdAt:    new Date().toISOString(),
+      });
+
+      if(role==='donor'){
+        const donorRow = {
+          userId,
+          blood:        document.getElementById('signupBlood').value,
+          weight:       parseFloat(document.getElementById('signupWeight').value),
+          age:          parseInt(document.getElementById('signupAge').value),
+          area:         document.getElementById('signupArea').value.trim(),
+          city:         document.getElementById('signupCity').value.trim(),
+          lastDonation: document.getElementById('signupLastDonation').value||null,
+          available:    document.getElementById('signupAvail').checked,
+        };
+        DB.insert('donors', donorRow);
+        donorRow.userId = userId;
+        if(isEligible(donorRow)) notifyRequestersForDonor(donorRow);
+      }
+
+      const user = DB.find('users',u=>u.id===userId);
+      Auth.login(user);
+      const dest2 = role==='requester' ? 'requester.html' : 'donor.html';
+      goTo(dest2, `Account created! Welcome, ${user.name.split(' ')[0]}!`);
+    }
+
+    function showMsg(id,type,text){
+      const el=document.getElementById(id);
+      el.className=`form-message ${type}`; el.textContent=text; el.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
